@@ -6,6 +6,7 @@ nixpkgsArchive = "e6f23dc08d3624daab7094b701aa3954923c6bbb"
 nixPkgs = ["nodejs_22", "openssl"]
 
 [phases.install]
+paths = ["/usr/local/bin", "/app/node_modules/.bin"]
 onlyIncludeFiles = [
   "package.json",
   "pnpm-lock.yaml",
