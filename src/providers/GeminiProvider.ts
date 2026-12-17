@@ -1,45 +1,40 @@
-import { GoogleGenerativeAI, Schema } from '@google/generative-ai';
+import { GoogleGenAI } from '@google/genai';
 import { LLMProvider } from './LLMProvider.js';
 
 export class GeminiProvider implements LLMProvider {
-  private genAI: GoogleGenerativeAI;
+  private genAI: GoogleGenAI;
   private modelName: string;
 
   constructor(apiKey: string, modelName: string) {
     if (!apiKey) {
       throw new Error('Gemini API key is required. Please set the GEMINI_API_KEY environment variable.');
     }
-    this.genAI = new GoogleGenerativeAI(apiKey);
+    this.genAI = new GoogleGenAI({ apiKey });
     this.modelName = modelName;
   }
 
   async generateText(prompt: string, systemInstruction?: string): Promise<string> {
-    const model = this.genAI.getGenerativeModel({
+    const response = await this.genAI.models.generateContent({
       model: this.modelName,
-      systemInstruction: systemInstruction,
+      contents: prompt,
+      config: systemInstruction ? { systemInstruction } : undefined,
     });
 
-    const result = await model.generateContent(prompt);
-    const response = await result.response;
-    return response.text();
+    return response.text ?? '';
   }
 
-  async generateStructuredJSON<T>(prompt: string, schema: Schema, systemInstruction?: string): Promise<T> {
-    const model = this.genAI.getGenerativeModel({
+  async generateStructuredJSON<T>(prompt: string, schema: unknown, systemInstruction?: string): Promise<T> {
+    const response = await this.genAI.models.generateContent({
       model: this.modelName,
-      systemInstruction: systemInstruction,
-    });
-
-    const result = await model.generateContent({
-      contents: [{ role: 'user', parts: [{ text: prompt }] }],
-      generationConfig: {
+      contents: prompt,
+      config: {
+        ...(systemInstruction ? { systemInstruction } : {}),
         responseMimeType: 'application/json',
-        responseSchema: schema,
+        responseJsonSchema: schema,
       },
     });
 
-    const response = await result.response;
-    const text = response.text();
+    const text = response.text ?? '';
     try {
       return JSON.parse(text) as T;
     } catch (error) {

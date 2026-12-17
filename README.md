@@ -52,9 +52,9 @@ Battle Agents es un videojuego de rol y estrategia táctica en tiempo real poten
 
 ## Instalación y Configuración
 
-1. **Instalar Dependencias:**
+1. **Instalar Dependencias (con pnpm):**
    ```bash
-   npm install
+   pnpm install
    ```
 
 2. **Configurar Variables de Entorno (`.env`):**
@@ -75,7 +75,7 @@ Battle Agents es un videojuego de rol y estrategia táctica en tiempo real poten
 3. **Desplegar Base de Datos (Prisma):**
    Ejecuta las migraciones o empuja la estructura de base de datos a tu instancia PostgreSQL:
    ```bash
-   npx prisma db push
+   pnpm run db:push
    ```
 
 ---
@@ -86,13 +86,13 @@ Para levantar el entorno completo de desarrollo:
 
 1. **Iniciar el Servidor Backend:**
    ```bash
-   npm run dev:server
+   pnpm run dev:server
    ```
    *El servidor levantará en `http://localhost:3000` con REST API y WebSockets Socket.io.*
 
 2. **Iniciar el Servidor Frontend (Vite):**
    ```bash
-   npm run dev:client
+   pnpm run dev:client
    ```
    *La SPA levantará en `http://localhost:5173`. Las llamadas a `/api` y `/socket.io` se redirigen mediante proxy al puerto 3000.*
 
@@ -102,13 +102,13 @@ Para levantar el entorno completo de desarrollo:
 
 1. **Compilar Cliente y Servidor:**
    ```bash
-   npm run build
+   pnpm run build
    ```
-   *Este comando compilará el cliente React en `client/dist` y el servidor TypeScript en `dist/`.*
+   *Este comando generará el cliente de Prisma, compilará el cliente React en `client/dist` y el servidor TypeScript en `dist/`.*
 
 2. **Iniciar en Producción:**
    ```bash
-   npm start
+   pnpm start
    ```
 
 ---

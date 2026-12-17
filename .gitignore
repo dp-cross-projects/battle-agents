@@ -4,6 +4,9 @@ node_modules/
 # Transpiled JavaScript output
 dist/
 
+# Generated Prisma client
+src/generated/
+
 # Local environment variables config
 .env
 

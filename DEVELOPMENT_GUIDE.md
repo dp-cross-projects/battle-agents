@@ -45,12 +45,12 @@ En la Fase 3, el sistema expande el motor de combate en memoria y añade endpoin
 ### Actualización del Cliente Prisma
 Para regenerar los tipos estáticos de Prisma tras realizar modificaciones al archivo `schema.prisma`:
 ```bash
-npx prisma generate
+pnpm run db:generate
 ```
 
 Para aplicar cambios directamente sobre tu base de datos PostgreSQL de desarrollo externa:
 ```bash
-npx prisma db push
+pnpm run db:push
 ```
 
 ---
