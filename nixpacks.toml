@@ -1,0 +1,23 @@
+providers = ["node"]
+
+[phases.setup]
+# Snapshot de Nixpkgs con Node.js 22.14.0 (>= 22.12.0 requerido por Prisma 7 y Vite 8)
+nixpkgsArchive = "e6f23dc08d3624daab7094b701aa3954923c6bbb"
+nixPkgs = ["nodejs_22", "openssl"]
+
+[phases.install]
+onlyIncludeFiles = [
+  "package.json",
+  "pnpm-lock.yaml",
+  "pnpm-workspace.yaml"
+]
+cmds = [
+  "npm install -g --prefix /usr/local pnpm@11.1.1",
+  "pnpm install --frozen-lockfile --prod=false"
+]
+
+[phases.build]
+cmds = ["pnpm run build"]
+
+[start]
+cmd = "node dist/server.js"
